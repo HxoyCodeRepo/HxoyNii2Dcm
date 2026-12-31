@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "HxoyNii2Dcm"
+dynamic = ["version"]
+description = "HxoyNii2Dcm: Convert 3D NIfTI (.nii / .nii.gz) medical images to standards-compliant CT/MR/SVR DICOM series"
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [
+    { name = "HxoyCodeRepo", email = "haixiang20201213@gmail.com" },
+]
+keywords = [
+    "dicom",
+    "nifti",
+    "medical-imaging",
+    "ct",
+    "mri",
+    "hounsfield",
+    "pydicom",
+    "nibabel",
+    "nii2dcm",
+]
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Healthcare Industry",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "numpy>=1.23",
+    "nibabel>=5.0",
+    "pydicom>=2.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "build>=1.0",
+    "twine>=5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/HxoyCodeRepo/HxoyNii2Dcm"
+Repository = "https://github.com/HxoyCodeRepo/HxoyNii2Dcm"
+Issues = "https://github.com/HxoyCodeRepo/HxoyNii2Dcm/issues"
+
+[project.scripts]
+HxoyNii2Dcm = "hxoy_nii2dcm.__main__:cli"
+hxoy-nii2dcm = "hxoy_nii2dcm.__main__:cli"
+
+[tool.setuptools.dynamic]
+version = { attr = "hxoy_nii2dcm._version.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["hxoy_nii2dcm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
